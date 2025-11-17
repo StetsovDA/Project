@@ -1,0 +1,30 @@
+<html>
+    <head>
+        <title>registrating</title>
+    </head>
+    <body>
+        <form id = "forma" action="/registration" method="post">
+            <h1>логин</h1><br>
+            <input type="text" name="login"></input><br>
+            <h1>пароль</h1><br>
+            <input type="text" name="password"></input><br>
+            <input type="submit" value="отпрваить"/>
+        </form>   
+    <script>
+       const form = document.getElementById("forma");
+       form.addEventListener("submit", async (e)=>{
+        e.preventDefault();
+        const Login = forma.login.value;
+        const Password = forma.password.value;
+
+        const responce = await fetch("/registration", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({log: Login, pas:Password})
+        });
+        const responceText = await responce.text();
+        console.log(responceText);
+       });
+    </script>
+    </body>
+</html>
